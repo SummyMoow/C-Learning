@@ -1,72 +1,136 @@
 #include <stdio.h>
 
-
-int arr[9][9] = {
-    {0, 0, 6, 0, 1, 8, 4, 5, 9},
-    {3, 0, 0, 2, 0, 4, 0, 0, 0},
-    {1, 0, 4, 0, 0, 0, 0, 3, 0},
-    {0, 3, 0, 9, 5, 0, 0, 6, 0},
-    {9, 0, 0, 4, 0, 6, 0, 0, 7},
-    {0, 6, 0, 0, 8, 7, 0, 9, 0},
-    {0, 4, 0, 0, 0, 0, 9, 0, 5},
-    {0, 0, 0, 7, 0, 5, 0, 0, 3},
-    {6, 7, 5, 8, 9, 0, 2, 0, 0}
-};
-
-
-
-/*
-void change_arr(int arr[][9], int row, int col, int val) {
-    arr[row][col] = val; // 修改后，main 里的 sudoku 也会变
-}
-*/
-
-int In_row(int arr[9][9], int row, int target) {
-    for (int c = 0; c < 9; c++) {
-        if (arr[row][c] == target) return 1;
+void printBoard(int board[9][9]) {
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            printf("%d ", board[i][j]);
+            if ((j + 1) % 3 == 0 && j != 8) printf("| ");
+        }
+        printf("\n");
+        if ((i + 1) % 3 == 0 && i != 8) {
+            printf("----------------------\n");
+        }
     }
-    return 0;
+    printf("\n");
 }
 
-int In_col(int arr[9][9], int col, int target) {
+int isValid(int board[9][9], int row, int col, int num) {
+    for (int i = 0; i < 9; i++) {
+        if (board[row][i] == num || board[i][col] == num) {
+            return 0;
+        }
+    }
+    int startRow = (row / 3) * 3;
+    int startCol = (col / 3) * 3;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (board[startRow + i][startCol + j] == num) {
+                return 0; 
+            }
+        }
+    }
+    return 1; 
+}
+
+
+int solveRecursive(int board[9][9]) {
     for (int r = 0; r < 9; r++) {
-        if (arr[r][col] == target) return 1;
-    }
-    return 0;
-}
-
-int In_ninesquare(int arr[9][9], int row, int col, int target){
-    int i, j;
-    i = row/3;
-    j = col/3;
-    for (int x = 3*i; x < 3*i+3; x++){
-        for (int y = 3*j; y < 3*j+3; y++){
-            if (arr[x][y] == target) return 1;
+        for (int c = 0; c < 9; c++) {
+            if (board[r][c] == 0) { 
+                for (int num = 1; num <= 9; num++) {
+                    if (isValid(board, r, c, num)) {
+                        board[r][c] = num;
+                        if (solveRecursive(board)) {
+                            return 1; 
+                        }
+                        board[r][c] = 0;
+                    }
+                }
+                return 0;
+            }
         }
     }
-    return 0;
+    return 1;
 }
 
-int Blink(int arr[9][9], int row, int col){
-    if (arr[row][col] == 0){
-        for (int k = 1; k < 10; k++){
-            if (!In_row (arr, row, k) && !In_col (arr, col, k) && !In_ninesquare (arr, row, col, k)) arr[row][col] = k;
+
+int solveIterative(int board[9][9]) {
+    int isFixed[81] = {0}; 
+    int numTry[81] = {0};  
+    int pos = 0;          
+
+    for (int i = 0; i < 81; i++) {
+        if (board[i / 9][i % 9] != 0) {
+            isFixed[i] = 1;
         }
     }
+
+    while (pos >= 0 && pos < 81) {
+        if (isFixed[pos]) { 
+            pos++;
+            continue;
+        }
+
+        int r = pos / 9;
+        int c = pos % 9;
+        int found = 0;
+
+     
+        for (int num = numTry[pos] + 1; num <= 9; num++) {
+            if (isValid(board, r, c, num)) {
+                board[r][c] = num;
+                numTry[pos] = num;
+                found = 1;
+                break;
+            }
+        }
+
+        if (found) {
+            pos++;
+        } else {
+            board[r][c] = 0;
+            numTry[pos] = 0; 
+            pos--;        
+
+            while (pos >= 0 && isFixed[pos]) {
+                pos--;
+            }
+        }
+    }
+    
+    return pos == 81; 
 }
+
+int main() {
+   
+    int initialBoard[9][9] = {
+        {0, 0, 6, 0, 1, 8, 4, 5, 9},
+        {3, 0, 0, 2, 0, 4, 0, 0, 0},
+        {1, 0, 4, 0, 0, 0, 0, 3, 0},
+        {0, 3, 0, 9, 5, 0, 0, 6, 0},
+        {9, 0, 0, 4, 0, 6, 0, 0, 7},
+        {0, 6, 0, 0, 8, 7, 0, 9, 0},
+        {0, 4, 0, 0, 0, 0, 9, 0, 5},
+        {0, 0, 0, 7, 0, 5, 0, 0, 3},
+        {6, 7, 5, 8, 9, 0, 2, 0, 0}
+    };
+
+    int boardRec[9][9];
+    int boardIter[9][9];
+
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            boardRec[i][j] = initialBoard[i][j];
+            boardIter[i][j] = initialBoard[i][j];
+        }
+    }
+
+    printf("递归\n");
+    if (solveRecursive(boardRec)) printBoard(boardRec);
     
 
-int main(){
-    for (int i = 0; i < 9; i++){
-        for (int j = 0; j < 9; j++){ 
-            Blink (arr, i, j);
-       //     if(In_row (arr, i, arr[i][j]) || In_col (arr, j, arr[i][j]) || In_ninesquare (arr, i, j, arr[i][j])) goto A;
-        }
-    }
-    for (int i = 0; i < 9; i++){
-        for (int j = 0; j < 9; j++){ 
-            printf("%d ", arr[i][j]);
-        }
-        putchar('\n');
-    }
+    printf("非递归\n");
+    if (solveIterative(boardIter)) printBoard(boardIter);
+
+    return 0;
 }
