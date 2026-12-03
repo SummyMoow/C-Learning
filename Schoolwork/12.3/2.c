@@ -15,14 +15,16 @@ int main(){
     int matrix[3][3] = {0}, matrix1[3][3] = {0}, sum[12][3] = {0};
     int N, max;
 
-    printf("请输入二维数组 N 的值：");
+    printf("输入二维数组的N值：");                
     scanf("%d", &N);
 
-    for(int i = 0; i < N*N; i++){
-        scanf(" %d", &matrix[0][0] + i);
+
+    for(int i = 0; i < N; i++){
+        for(int j = 0; j < N; j++){
+            scanf(" %d", &matrix[i][j]);
+        }
     }
 
-    /* 左上角固定为 (0,0) 的子矩阵 */
     for(int i = 0; i < N; i++){
         for(int j = 0; j < N; j++){
             int *p = &matrix1[0][0];
@@ -32,16 +34,11 @@ int main(){
                 }
             }
             sum[i][j] = Computematrix(matrix1, (i+1)*(j+1));
-
-            for(int x = 0; x < 3; x++){
-                for(int y = 0; y < 3; y++){
-                    matrix1[x][y] = 0;
-                }
-            }
+            for(int x = 0; x < 3; x++) for(int y = 0; y < 3; y++) matrix1[x][y] = 0;
         }
     }
 
-    /* 右下角固定为 (N-1,N-1) 的子矩阵 */
+
     for(int i = N - 1; i >= 0; i--){
         for(int j = N - 1; j >= 0; j--){
             int *p = &matrix1[0][0];
@@ -51,16 +48,11 @@ int main(){
                 }
             }
             sum[i+3][j] = Computematrix(matrix1, (N-i)*(N-j));
-
-            for(int x = 0; x < 3; x++){
-                for(int y = 0; y < 3; y++){
-                    matrix1[x][y] = 0;
-                }
-            }
+            for(int x = 0; x < 3; x++) for(int y = 0; y < 3; y++) matrix1[x][y] = 0;
         }
     }
 
-    /* 新增：左下角固定为 (N-1,0) 的子矩阵 */
+
     for(int i = N - 1; i >= 0; i--){
         for(int j = 0; j < N; j++){
             int *p = &matrix1[0][0];
@@ -70,16 +62,11 @@ int main(){
                 }
             }
             sum[i+6][j] = Computematrix(matrix1, (N-i)*(j+1));
-
-            for(int x = 0; x < 3; x++){
-                for(int y = 0; y < 3; y++){
-                    matrix1[x][y] = 0;
-                }
-            }
+            for(int x = 0; x < 3; x++) for(int y = 0; y < 3; y++) matrix1[x][y] = 0;
         }
     }
 
-    /* 新增：右上角固定为 (0,N-1) 的子矩阵 */
+
     for(int i = 0; i < N; i++){
         for(int j = N - 1; j >= 0; j--){
             int *p = &matrix1[0][0];
@@ -89,25 +76,22 @@ int main(){
                 }
             }
             sum[i+9][j] = Computematrix(matrix1, (i+1)*(N-j));
-
-            for(int x = 0; x < 3; x++){
-                for(int y = 0; y < 3; y++){
-                    matrix1[x][y] = 0;
-                }
-            }
+            for(int x = 0; x < 3; x++) for(int y = 0; y < 3; y++) matrix1[x][y] = 0;
         }
     }
 
-    max = sum[1][1];
-    for(int i = 0; i < 12; i++){
-        for(int j = 0; j < 3; j++){
-            max = max > sum[i][j] ? max : sum[i][j];
+    max = sum[0][0];
+    for(int i = 0; i < N; i++){
+        for(int j = 0; j < N; j++){
+            if(sum[i][j]   > max) max = sum[i][j];
+            if(sum[i+3][j] > max) max = sum[i+3][j];
+            if(sum[i+6][j] > max) max = sum[i+6][j];
+            if(sum[i+9][j] > max) max = sum[i+9][j];
         }
     }
 
-    printf("最大子矩阵的元素为：\n");
+    printf("最大子矩形的元素：\n");               
 
-    /* 打印左上角子矩阵 */
     for(int i = 0; i < N; i++){
         for(int j = 0; j < N; j++){
             int *p = &matrix1[0][0];
@@ -124,17 +108,13 @@ int main(){
                     }
                     putchar('\n');
                 }
-                break;
+                printf("最大子矩形的和是%d\n", max);
+                return 0;
             }
-            for(int x = 0; x < 3; x++){
-                for(int y = 0; y < 3; y++){
-                    matrix1[x][y] = 0;
-                }
-            }
+            for(int x = 0; x < 3; x++) for(int y = 0; y < 3; y++) matrix1[x][y] = 0;
         }
     }
 
-    /* 打印右下角子矩阵 */
     for(int i = N - 1; i >= 0; i--){
         for(int j = N - 1; j >= 0; j--){
             int *p = &matrix1[0][0];
@@ -151,17 +131,13 @@ int main(){
                     }
                     putchar('\n');
                 }
-                break;
+                printf("最大子矩形的和是%d\n", max);
+                return 0;
             }
-            for(int x = 0; x < 3; x++){
-                for(int y = 0; y < 3; y++){
-                    matrix1[x][y] = 0;
-                }
-            }
+            for(int x = 0; x < 3; x++) for(int y = 0; y < 3; y++) matrix1[x][y] = 0;
         }
     }
 
-    /* 打印左下角子矩阵 */
     for(int i = N - 1; i >= 0; i--){
         for(int j = 0; j < N; j++){
             int *p = &matrix1[0][0];
@@ -178,17 +154,13 @@ int main(){
                     }
                     putchar('\n');
                 }
-                break;
+                printf("最大子矩形的和是%d\n", max);
+                return 0;
             }
-            for(int x = 0; x < 3; x++){
-                for(int y = 0; y < 3; y++){
-                    matrix1[x][y] = 0;
-                }
-            }
+            for(int x = 0; x < 3; x++) for(int y = 0; y < 3; y++) matrix1[x][y] = 0;
         }
     }
 
-    /* 打印右上角子矩阵 */
     for(int i = 0; i < N; i++){
         for(int j = N - 1; j >= 0; j--){
             int *p = &matrix1[0][0];
@@ -205,16 +177,13 @@ int main(){
                     }
                     putchar('\n');
                 }
-                break;
+                printf("最大子矩形的和是%d\n", max);
+                return 0;
             }
-            for(int x = 0; x < 3; x++){
-                for(int y = 0; y < 3; y++){
-                    matrix1[x][y] = 0;
-                }
-            }
+            for(int x = 0; x < 3; x++) for(int y = 0; y < 3; y++) matrix1[x][y] = 0;
         }
     }
 
-    printf("最大子矩阵的和为：%d\n", max);
+    printf("最大子矩形的和是%d\n", max);
     return 0;
 }
