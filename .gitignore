@@ -1,0 +1,31 @@
+# ---------- 编译产物 ----------
+*.exe
+*.o
+*.obj
+*.ilk
+*.pdb
+*.exp
+*.lib
+*.dll
+
+# ---------- Keil / 单片机工程生成 ----------
+*.hex
+*.bin
+*.map
+*.s19
+*.axf
+*.uvguix.*
+*.scvd
+Objects/
+Listings/
+DebugConfig/
+
+# ---------- IDE / 系统 ----------
+.vs/
+*.log
+Thumbs.db
+desktop.ini
+*.tmp
+
+# ---------- 独立练习仓库（内部有自己的 .git） ----------
+Git/
