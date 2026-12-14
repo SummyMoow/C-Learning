@@ -1,4 +1,4 @@
-﻿{
+{
     "tasks": [
         {
             "type": "cppbuild",
@@ -7,7 +7,6 @@
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
-                "-fexec-charset=GBK",
                 "${file}",
                 "-o",
                 "${fileDirname}\\FishC.exe"
@@ -23,6 +22,21 @@
                 "isDefault": true
             },
             "detail": "调试器生成的任务。"
+        },
+        {
+            "label": "运行当前程序",
+            "type": "shell",
+            "command": "${fileDirname}\\FishC.exe",
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": [],
+            "group": "test"
         }
     ],
     "version": "2.0.0"
