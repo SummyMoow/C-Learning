@@ -1,4 +1,5 @@
 /*
+
 0.一个函数只执行一个任务
 1. 不对。存储空间
 2. 不可以，无返回值
@@ -24,7 +25,7 @@ int main(void){
     return 0;
 }
 
-int  myitoa(int num, char *str){
+int myitoa(int num, char *str){
     int i;
 
     for (i = 0; i < 10; i++){

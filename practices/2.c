@@ -1,20 +1,24 @@
 #include <stdio.h>
-int Transposition(int arr[3][3]){
-    for(int i = 0; i < 3; i++){
-        for(int j = 0; j < i+1; j++){
-            int temp = arr[i][j];
-            arr[i][j] = arr[j][i];
-            arr[j][i] = temp;
-        }
+void countchar(char str[], int letter, int digit)
+{
+    while (*str != "\0")
+    {
+        if (*str >= 0 && *str <= 9)
+            digit++;
+        else if (*str >= 'a' && *str <= 'z' || *str >= 'A' && *str <= 'Z')
+            letter++;
+
+        str++;
     }
 }
-int main(){
-    int arr[][3] = {1, 3, 5, 7, 9, 11, 13, 15, 17};
-    Transposition(arr);
-    for(int i = 0; i < 3; i++){
-        for(int j = 0; j < 3; j++){
-            printf("%-2d ", arr[i][j]);
-        }
-        putchar('\n');
-    }
+
+int main()
+{
+    char s[100];
+    int l, d;
+    gets(s);
+    countchar(s, l, d);
+    printf("l=%d, d=%d\n", l, d);
+
+    return 0;
 }

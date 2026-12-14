@@ -28,7 +28,7 @@
 */
 
 #include <stdio.h>
-
+/* 
 #include <string.h>
 
 typedef struct
@@ -244,3 +244,25 @@ int main(void)
         putchar('\n');
         return 0;
 }
+ */
+
+/* float add(float a, float b){ return a + b; }
+float sub(float a, float b){ return a - b; }
+float mul(float a, float b){ return a * b; }
+float divi(float a, float b){ return a / b; }
+
+
+
+int main(){
+    float (*select[4])(float, float) = {add, sub, mul, divi};
+
+    float a, b;
+    printf("请输入两个数：");
+    scanf("%f %f", &a, &b);
+
+    printf("对这两个数分别进行加减乘除之后的结果是：");
+    for(int i = 0; i < 4; i++){
+        printf("%.2f ", select[i](a, b));
+    }
+}
+ */
