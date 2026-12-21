@@ -1,24 +1,27 @@
 #include <stdio.h>
-void countchar(char str[], int letter, int digit)
-{
-    while (*str != "\0")
-    {
-        if (*str >= 0 && *str <= 9)
-            digit++;
-        else if (*str >= 'a' && *str <= 'z' || *str >= 'A' && *str <= 'Z')
-            letter++;
 
-        str++;
+int main(){
+    int matrix[3][3] = {
+        1, 2, 3,
+        4, 5, 6,
+        7, 8, 9
+    };
+    int (*p)[3] = matrix;
+    int temp;
+
+    for(int i = 0; i < 3; i++){
+        for(int j = 0; j <= i; j++){
+            temp = *(*(p+j)+i);
+            *(*(p + j) + i) = *(*(p + i) + j);
+            *(*(p + i) + j) = temp;
+        }
     }
-}
 
-int main()
-{
-    char s[100];
-    int l, d;
-    gets(s);
-    countchar(s, l, d);
-    printf("l=%d, d=%d\n", l, d);
-
-    return 0;
+    printf("转制后的矩阵为：\n");
+    for(int i = 0; i < 3; i++){
+        for(int j = 0; j < 3; j++){
+            printf("%d ", *(*(p+i)+j));
+        }
+        putchar('\n');
+    }
 }
