@@ -1,27 +1,128 @@
 #include <stdio.h>
+#include <stdlib.h>
 
-int main(){
-    int matrix[3][3] = {
-        1, 2, 3,
-        4, 5, 6,
-        7, 8, 9
-    };
-    int (*p)[3] = matrix;
-    int temp;
+struct Node
+{
+    int value;
+    struct Node *next;
+};
 
-    for(int i = 0; i < 3; i++){
-        for(int j = 0; j <= i; j++){
-            temp = *(*(p+j)+i);
-            *(*(p + j) + i) = *(*(p + i) + j);
-            *(*(p + i) + j) = temp;
-        }
+void insertHead(struct Node **head, int value)
+{
+    struct Node *cur;
+    struct Node *temp;
+
+    cur = (struct Node *)malloc(sizeof(struct Node));
+    if (cur == NULL)
+    {
+        printf("内存分配失败！\n");
+        exit(1);
     }
 
-    printf("转制后的矩阵为：\n");
-    for(int i = 0; i < 3; i++){
-        for(int j = 0; j < 3; j++){
-            printf("%d ", *(*(p+i)+j));
-        }
-        putchar('\n');
+    cur->value = value;
+
+    if (*head != NULL)
+    {
+        temp = *head;
+        *head = cur;
+        cur->next = temp;
     }
+    else
+    {
+        *head = cur;
+        cur->next = NULL;
+    }
+}
+
+void insertTail(struct Node **head, int value)
+{
+    struct Node *cur;
+    struct Node *temp;
+
+    cur = (struct Node *)malloc(sizeof(struct Node));
+    if (cur == NULL)
+    {
+        printf("内存分配失败！\n");
+        exit(1);
+    }
+
+    cur->value = value;
+
+    if (*head != NULL)
+    {
+        temp = *head;
+        while (temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+
+        temp->next = cur;
+        cur->next = NULL;
+    }
+    else
+    {
+        *head = cur;
+        cur->next = NULL;
+    }
+}
+
+void printNode(struct Node *head)
+{
+    struct Node *cur;
+
+    cur = head;
+    while (cur != NULL)
+    {
+        printf("%d ", cur->value);
+        cur = cur->next;
+    }
+    putchar('\n');
+}
+
+int recurCheck(struct Node *head, struct Node *tail)
+{
+    while (head)
+    {
+        if (head->value != tail->value)
+        {
+            return 0;
+        }
+        head = head->next;
+        tail = tail->next;
+    }
+
+    return 1;
+}
+
+int main(void)
+{
+    struct Node *head = NULL;
+    struct Node *tail = NULL;
+    int input;
+
+    while (1)
+    {
+        printf("请输入一个整数(输入-1表示结束)：");
+        scanf("%d", &input);
+        if (input == -1)
+        {
+            break;
+        }
+        insertHead(&head, input);
+        insertTail(&tail, input);
+    }
+
+    printf("录入的单链表是：");
+    printNode(tail);
+
+    if (recurCheck(head, tail))
+    {
+        printf("录入的单链表是回文链表！\n");
+    }
+    else
+    {
+        printf("录入的单链表不是回文链表！\n");
+    }
+
+    return 0;
 }

@@ -47,7 +47,6 @@ void Releasestr(struct Char **str){
 int main(){
     struct Char *Header = NULL;
     char ch;
-
     
     while(1){
         printf("是否是录入字符？[Y]/[N]");
