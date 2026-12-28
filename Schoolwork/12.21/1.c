@@ -6,8 +6,8 @@
 2、实验报告中要提供程序运行过程及各步骤执行结果的截图
 */
 
-#include <stdio.h>
-#include <stdlib.h>
+//#include <stdio.h>
+//#include <stdlib.h>
 
 /* int main(){
     int stu_number_w[3][1];
@@ -79,7 +79,11 @@
 
     return 0;
 } */
+
+#include <stdio.h>
+#include <stdlib.h>
 #include <math.h>
+
 #define EPSELON 0.005
 
 struct Stu_Info{
@@ -96,11 +100,8 @@ int main(){
 
     printf("请输入学生信息(学号 姓名 三科成绩):\n");
     for (int i = 0; i < 3; i++){
-        scanf("%d %s %lf %lf %lf",
-              &stud_w[i].stu_number, stud_w[i].stu_name,
-              &stud_w[i].stu_chinese_score, &stud_w[i].stu_math_score, &stud_w[i].stu_english_score);
-        stud_w[i].stu_average_score =
-            (stud_w[i].stu_chinese_score + stud_w[i].stu_math_score + stud_w[i].stu_english_score) / 3.0;
+        scanf("%d %s %lf %lf %lf", &stud_w[i].stu_number, stud_w[i].stu_name, &stud_w[i].stu_chinese_score, &stud_w[i].stu_math_score, &stud_w[i].stu_english_score);
+        stud_w[i].stu_average_score = (stud_w[i].stu_chinese_score + stud_w[i].stu_math_score + stud_w[i].stu_english_score) / 3.0;
     }
 
     FILE *fp = NULL;
@@ -112,10 +113,7 @@ int main(){
     fputs("学号 姓名 语文成绩 数学成绩 英语成绩 平均成绩\n", fp);
     fputs("--------------------------------------------\n", fp);
     for (int i = 0; i < 3; i++){
-        fprintf(fp, "%d %s %6.2f %6.2f %6.2f %6.2f\n",
-                stud_w[i].stu_number, stud_w[i].stu_name,
-                stud_w[i].stu_chinese_score, stud_w[i].stu_math_score,
-                stud_w[i].stu_english_score, stud_w[i].stu_average_score);
+        fprintf(fp, "%d  %s  %6.2f  %6.2f  %6.2f  %6.2f\n", stud_w[i].stu_number, stud_w[i].stu_name, stud_w[i].stu_chinese_score, stud_w[i].stu_math_score, stud_w[i].stu_english_score, stud_w[i].stu_average_score);
     }
     fclose(fp);
 
@@ -129,10 +127,7 @@ int main(){
     fgets(buf, sizeof(buf), fp);
 
     for (int i = 0; i < 3; i++){
-        fscanf(fp, "%d %s %lf %lf %lf %lf",
-               &stud_r[i].stu_number, stud_r[i].stu_name,
-               &stud_r[i].stu_chinese_score, &stud_r[i].stu_math_score,
-               &stud_r[i].stu_english_score, &stud_r[i].stu_average_score);
+        fscanf(fp, "%d %s %lf %lf %lf %lf", &stud_r[i].stu_number, stud_r[i].stu_name, &stud_r[i].stu_chinese_score, &stud_r[i].stu_math_score, &stud_r[i].stu_english_score, &stud_r[i].stu_average_score);
     }
     fclose(fp);
     putchar('\n');
