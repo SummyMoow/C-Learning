@@ -1,51 +1,32 @@
 #include <stdio.h>
+#include <math.h>
 
-int stack[260];
-int num;
-
-void push(int x)
-{
-    stack[++num] = x;
-}
-
-void pop()
-{
-    num--;
-}
-
-int empty()
-{
-    if (num == 0)
-        return 1;
-    else
-        return 0;
-}
-
-int size()
-{
-    return num;
-}
-
-int top()
-{
-    return stack[num];
-}
-
-
-int main()
-{
-    int x = 0;
-    char ch;
-    while ((ch = getchar()) != '@'){
-        x = 0;
-        ch != '.') x = x*10 + (ch - '0');
-        push(x);
-        if(ch = '+') push(top() + top());
-        else if (ch = '-') push(top() - top());
-        else if (ch = '*') push(top() * top());
-        else push(top() / top());
+void sort(long long int *arr, int length){
+    long long int temp;
+    for (long long int i = 0; i < length - 1; i++){
+        for (long long int j = 0; j < length - 1; j++){
+            if (arr[j] > arr[j + 1]){
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
     }
-    printf("%d", top());
+}
 
-    return 0;
+int main(){
+    long long int n;
+    scanf("%ld", &n);
+    long long int arr[n];
+
+    for(long long int i = 0; i < n; i++){
+        if(scanf(" %ld", &arr[i]) == EOF) break;
+    }
+
+    sort(arr, n);
+    long long ret = 0;
+    for(long long int i = 0; i < n; i++){
+        ret += abs(arr[i] - arr[n/2]);
+    }
+    printf("%d", ret);
 }

@@ -6,10 +6,10 @@
 2、实验报告中要提供程序运行过程及各步骤执行结果的截图
 */
 
-//#include <stdio.h>
-//#include <stdlib.h>
+/*#include <stdio.h>
+#include <stdlib.h>
 
-/* int main(){
+int main(){
     int stu_number_w[3][1];
     char stu_name_w[3][10];
     double stu_chinese_score_w[3][1];
